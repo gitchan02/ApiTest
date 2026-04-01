@@ -51,4 +51,37 @@ class Controller {
         }
         return ResponseEntity.ok().body(tests)
     }
+
+    @GetMapping("/testerJijeong/{id}")
+    fun getTesterJijeong(
+        @PathVariable("id") userId: String
+    ): ResponseEntity<TestDto> {
+        val response = tests.firstOrNull{it.id == userId}
+        return ResponseEntity.ok().body(response)
+    }
+
+    @PostMapping("/testerJijeong")
+    fun postTesterJijeong(
+        @RequestBody testDtoRequest: TestDtoRequest
+    ): ResponseEntity<TestDto> {
+        val test = TestDto(
+            id = "a",
+            address = "s",
+            email = "d",
+            tel = "",
+            age = 30
+        )
+        tests.add(test)
+        return ResponseEntity.ok().body(test)
+    }
+
+    @DeleteMapping("/testerJijeong/{id}")
+    fun deleteTesterJijeong(
+        @PathVariable("id") userId: String
+    ): ResponseEntity<List<TestDto>> {
+        tests.removeIf {
+            it.id == userId
+        }
+        return ResponseEntity.ok().body(tests)
+    }
 }
